@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<meta charset="UTF-8">
+
+<title>PerForm</title>
+
+<style>
+
+body{
+font-family:sans-serif;
+max-width:900px;
+margin:auto;
+padding:30px;
+background:#f5f7fb;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>PerForm</h1>
+
+<p>
+PDF를 업로드하면
+발표 예상 질문을 생성합니다.
+</p>
+
+<div class="card">
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+<input
+type="file"
+name="pdf"
+required>
+
+<button type="submit">
+
+분석하기
+
+</button>
+
+</form>
+
+</div>
+
+{% if keywords %}
+
+<div class="card">
+
+<h2>핵심 키워드</h2>
+
+<ul>
+
+{% for k in keywords %}
+
+<li>{{k}}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endif %}
+
+{% if questions %}
+
+<div class="card">
+
+<h2>발표 예상 질문</h2>
+
+<ol>
+
+{% for q in questions %}
+
+<li>{{q}}</li>
+
+{% endfor %}
+
+</ol>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>
